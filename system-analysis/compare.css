@@ -1,0 +1,131 @@
+.brand .bird, .brand .bird img {
+  width:clamp(40px,3.8vw,52px);
+  height:clamp(40px,3.8vw,52px);
+  display:block;
+  padding:0;
+  background:transparent;
+  border-radius:50%;
+}
+[data-theme=dark] .brand .bird img {filter:invert(1)}
+@media(prefers-reduced-motion:reduce) {
+  .brand .bird img {transform:scale(1.1)}
+}
+.offers>div {padding-block:clamp(16px,1.6vw,23px)}
+.offers span {margin-top:8px}
+
+/* Одно нажатие, три разных результата. Состояния до конца цикла остаются читаемыми. */
+@media (prefers-reduced-motion:no-preference) {
+  .scene { --cycle:5.5s }
+  .scene .tap { animation:confirm var(--cycle) ease infinite }
+  .scene .tap i { animation:touch var(--cycle) ease-out infinite }
+  .scene .lines path { animation:travel var(--cycle) linear infinite }
+  .scene .feed>div { animation:notify var(--cycle) ease-in-out infinite }
+  .scene .feed>div:nth-child(2) {animation-name:notify-courier}
+  .scene .feed>div:nth-child(3) {animation-name:notify-bank}
+  .scene.offscreen .tap, .scene.offscreen .tap i,
+  .scene.offscreen .lines path,.scene.offscreen .feed>div {animation:none!important}
+  .scene.offscreen .feed>div {opacity:.12;transform:translateY(6px)}
+  .scene.offscreen .lines path {opacity:.32}
+}
+@keyframes confirm {
+  0%,14%,100% { transform:scale(1) }
+  7% { transform:scale(.95) }
+}
+@keyframes touch {
+  0%,5% { transform:scale(.7);opacity:1 }
+  22% { transform:scale(3.4);opacity:0 }
+  23%,92% {transform:scale(.7);opacity:0}
+  100% {opacity:1}
+}
+@keyframes travel {
+  0%,5% {stroke-dashoffset:0;opacity:.32}
+  12%,52% {opacity:1}
+  63%,100% {stroke-dashoffset:-168;opacity:.32}
+}
+@keyframes notify {
+  0%,14%,98%,100% {transform:translateY(6px); opacity:.12}
+  22%,91% {transform:translateY(0);opacity:1}
+}
+@keyframes notify-courier {
+  0%,31%,98%,100% {transform:translateY(6px);opacity:.12}
+  40%,91% {transform:translateY(0);opacity:1}
+}
+@keyframes notify-bank {
+  0%,49%,98%,100% {transform:translateY(6px);opacity:.12}
+  57%,91% {transform:translateY(0);opacity:1}
+}
+
+#b5 h2 em {display:block;text-wrap:balance}
+.comparison {margin-top:clamp(22px,2.2vw,34px);--tint:#fffaee;--top-tint:#fff1d5}
+[data-theme=dark] .comparison {--tint:#1b1812;--top-tint:#211c14}
+.comparison table {width:100%;border-spacing:0;table-layout:fixed;text-align:left;line-height:1.38;font-size:clamp(15px,1.22vw,18px)}
+.comparison .criterion {width:18%}
+.comparison .courses {width:27%}
+.comparison .self {width:18%}
+.comparison .mentoring {width:37%}
+.comparison :is(th,td) {vertical-align:middle;padding:clamp(12px,1vw,16px) clamp(12px,1.28vw,20px);text-wrap:pretty}
+.comparison thead th {position:sticky;top:var(--nav-height);z-index:1;background:var(--soft);font-weight:700;line-height:1.3;box-shadow:inset 0 -1px var(--edge)}
+.comparison thead th:first-child {color:var(--muted);border-radius:18px 0 0 0}
+.comparison thead th:last-child {border-radius:0 18px 0 0;color:var(--accent);background:var(--top-tint)}
+.comparison thead th:nth-child(2) {font-size:.93em;letter-spacing:-.02em}
+.comparison tbody th {font-weight:550}
+.comparison tbody td {color:var(--body)}
+.comparison tbody tr:not(:last-child) :is(th,td) {border-bottom:1px solid var(--edge)}
+.comparison tbody td:last-child {color:var(--text);background:var(--tint);font-weight:500}
+.comparison tbody td:last-child b {color:var(--accent);font-weight:700}
+.comparison tbody tr:last-child td:last-child {border-radius:0 0 18px 0}
+.comparison tbody tr:hover :is(th,td):not(:last-child) {background:var(--soft)}
+.comparison tbody tr:hover td:last-child {background:var(--top-tint)}
+@media(min-width:701px) and (max-width:960px){
+  .comparison .criterion {width:20%}
+  .comparison .courses {width:24%}
+  .comparison .self {width:22%}
+  .comparison .mentoring {width:34%}
+  .comparison :is(th,td) {padding:12px 8px;font-size:15px}
+  .comparison thead th:nth-child(2) {font-size:14px}
+}
+
+.partnership {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;margin-top:40px;background:#151518;color:#f4efe5;padding:clamp(25px,3.6vw,54px);border-radius:20px;border:1px solid #f4efe524}
+.partnership small {display:block;letter-spacing:.085em;text-transform:uppercase;font-weight:650;font-size:12px;margin-bottom:14px;color:#ecbd6f}
+.partnership h3 {font-size:clamp(22px,1.94vw,30px)}
+.partnership p {color:#e2ded8;font-size:.96em;margin:0}
+.partnership p+p {margin-top:12px}
+.partnership b {color:#ffcf85}
+
+.partnership h3 {color:#ffce80;margin:0 0 14px;text-wrap:balance;line-height:1.24}
+.partnership h3+p {font-weight:550;color:#fff}
+@media(max-width:1100px) {
+  .partnership,.comparison tbody td:last-child,.comparison thead th:last-child {padding-right:clamp(26px,calc(68px - 5vw),54px)}
+}
+@media(max-width:790px) {
+  .partnership {display:block;margin-top:26px}
+  .partnership>div+div {border-top:1px solid #ffffff40;padding-top:20px;margin-top:20px}
+  .partnership h3 {font-size:20px}
+}
+@media(max-width:700px) {
+  .comparison table,.comparison tbody {display:block}
+  .comparison colgroup {display:none}
+  .comparison thead {clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden}
+  .comparison tbody tr {display:block;margin-block:10px;border:1px solid var(--edge);border-radius:14px;overflow:hidden}
+  .comparison tbody tr :is(th,td):nth-child(n) {border:0;border-radius:0;padding:10px 16px}
+  .comparison tbody tr th[scope=row] {display:block;text-align:left;background:var(--soft);font-size:17px;font-weight:650}
+  .comparison tbody tr td:nth-child(n) {display:grid;grid-template-columns:34% 1fr;gap:12px;font-size:15px;padding-right:clamp(25px,calc(60px - 5vw),44px)}
+  .comparison tbody tr td::before {content:attr(data-label);font-size:13px;font-weight:600;color:var(--muted);align-self:center}
+  .comparison tbody tr td:last-child::before {color:var(--accent)}
+  .comparison tbody tr td:last-child {font-weight:600}
+  .comparison tbody tr.folded td:nth-child(n) {display:none}
+  .comparison tbody tr th[scope=row]:has(button) {padding:0}
+  .comparison th button {width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px clamp(32px,calc(72px - 5vw),56px) 14px 16px;text-align:left;background:transparent}
+  .comparison th button:focus-visible {outline-offset:-4px}
+  .comparison th button:after {content:'';flex:0 0 8px;height:8px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(225deg);margin-top:6px}
+  .comparison th button[aria-expanded=false]:after {transform:rotate(45deg);margin-top:-5px}
+}
+@media(max-width:380px) {
+  .comparison tbody tr td:nth-child(n) {grid-template-columns:1fr;gap:2px}
+}
+@media(min-width:1024px) {
+  .comparison tbody :is(th,td) {text-wrap:balance}
+}
+@media(min-width:1024px) and (max-height:800px) {
+  .comparison :is(th,td) {padding-block:10px}
+}
