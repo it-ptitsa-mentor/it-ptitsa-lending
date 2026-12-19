@@ -62,3 +62,17 @@ test('both menus link to system analysis and the landing links back', () => {
     assert.match(link, /rel="[^"]*noopener/)
   }
 })
+
+test('both pages use a white circle tab icon and correctly sized PNG fallbacks', () => {
+  assert.match(read('assets/bird-circle.svg'), /<circle [^>]*fill="white"/)
+  for (const file of pages.values()) {
+    const html = read(file)
+    assert.match(html, /rel="icon"[^>]+href="\/assets\/bird-circle\.svg"/)
+    for (const size of [32, 180]) {
+      const path = 'assets/bird-circle-' + size + '.png'
+      assert.ok(html.includes('href="/' + path + '"'))
+      const png = readFileSync(path)
+      assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [size, size])
+    }
+  }
+})
